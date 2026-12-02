@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -65,11 +66,13 @@ fun BottomPlayer(
     modifier = modifier
       .fillMaxWidth()
       .testTag("bottom_player"),
-    color = MaterialTheme.colorScheme.surfaceVariant,
-    tonalElevation = 8.dp,
-    shadowElevation = 8.dp
+    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+    shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
+    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.15f)),
+    tonalElevation = 12.dp,
+    shadowElevation = 16.dp
   ) {
-    Column(modifier = Modifier.padding(12.dp)) {
+    Column(modifier = Modifier.padding(14.dp)) {
       // Progress bar clickable
       Row(
         modifier = Modifier
@@ -127,7 +130,7 @@ fun BottomPlayer(
           Box(
             modifier = Modifier
               .size(48.dp)
-              .clip(RoundedCornerShape(8.dp))
+              .clip(RoundedCornerShape(10.dp))
               .background(Brush.linearGradient(listOf(color1, color2)))
           )
 
@@ -198,7 +201,6 @@ fun BottomPlayer(
           }
 
           IconButton(onClick = onJuiceClick, modifier = Modifier.testTag("player_juice")) {
-            // Using refresh or star/book icon
             Icon(imageVector = Icons.Default.PlayArrow, contentDescription = "عصير الكتب")
           }
         }

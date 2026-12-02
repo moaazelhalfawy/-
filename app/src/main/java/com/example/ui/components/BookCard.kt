@@ -1,11 +1,11 @@
 package com.example.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,28 +56,31 @@ fun BookCard(
       .width(150.dp)
       .clickable(onClick = onClick)
       .testTag("book_card_${book.id}"),
-    shape = RoundedCornerShape(12.dp),
-    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    shape = RoundedCornerShape(16.dp),
+    colors = CardDefaults.cardColors(
+      containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.75f)
+    ),
+    border = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)),
+    elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
   ) {
-    Column(modifier = Modifier.padding(8.dp)) {
-      // Cover Box
+    Column(modifier = Modifier.padding(10.dp)) {
+      // Cover Box with Glassmorphism
       Box(
         modifier = Modifier
           .fillMaxWidth()
           .height(180.dp)
-          .clip(RoundedCornerShape(8.dp))
+          .clip(RoundedCornerShape(12.dp))
           .background(Brush.linearGradient(listOf(color1, color2)))
           .clickable(onClick = onPlayClick)
       ) {
-        // Decorative circle
+        // Decorative frosted glass circle
         Box(
           modifier = Modifier
             .size(90.dp)
             .align(Alignment.TopEnd)
             .offset(x = 20.dp, y = (-20).dp)
             .clip(CircleShape)
-            .background(Color.White.copy(alpha = 0.15f))
+            .background(Color.White.copy(alpha = 0.2f))
         )
 
         // Book Title inside cover
@@ -95,14 +97,14 @@ fun BookCard(
             .padding(12.dp)
         )
 
-        // Play Button Overlay
+        // Glass Play Button Overlay
         Box(
           modifier = Modifier
             .size(40.dp)
             .align(Alignment.BottomEnd)
             .padding(8.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.primary)
+            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.9f))
             .testTag("play_button_${book.id}"),
           contentAlignment = Alignment.Center
         ) {
@@ -115,7 +117,7 @@ fun BookCard(
         }
       }
 
-      Spacer(modifier = Modifier.height(8.dp))
+      Spacer(modifier = Modifier.height(10.dp))
 
       Text(
         text = book.title,
